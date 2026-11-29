@@ -4,41 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BLOOM — Pour & Play | Specialty Coffee</title>
-<meta name="description" content="BLOOM Coffee Shop — specialty coffee, warm atmosphere, and a menu worth lingering over.">
+<meta name="description" content="A little pause, one cup of coffee, and moments worth savoring.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#EFE7DA;
-  --cream-2:#E6DBC8;
-  --ink:#2A211B;
-  --brown:#4A3B32;
-  --rust:#C0663C;
-  --line:rgba(42,33,27,.15);
-  --shadow:0 30px 60px rgba(42,33,27,.18);
+  --cream:#EFE7DA; --cream-2:#E6DBC8; --ink:#2A211B;
+  --brown:#4A3B32; --rust:#C0663C; --line:rgba(42,33,27,.15);
+  --shadow:0 30px 60px rgba(42,33,27,.22);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  font-family:'Manrope',sans-serif;
-  background:var(--cream);
-  color:var(--ink);
-  line-height:1.6;
-  overflow-x:hidden;
-}
+body{font-family:'Manrope',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{text-decoration:none;color:inherit}
 .container{width:min(1280px,92%);margin-inline:auto}
 .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;opacity:.6}
+.serif{font-family:'Fraunces',serif}
 
 /* ===== MAIN MENU ===== */
-header{
-  position:sticky;top:0;z-index:100;
-  background:rgba(239,231,218,.85);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
+header{position:sticky;top:0;z-index:100;background:rgba(239,231,218,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
 .brand{font-family:'Fraunces',serif;font-weight:700;font-size:22px;letter-spacing:.02em}
 .brand span{color:var(--rust)}
@@ -46,75 +32,64 @@ header{
 .nav-links a{font-size:14px;font-weight:500;letter-spacing:.04em;position:relative;padding:4px 0}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .35s}
 .nav-links a:hover::after{width:100%}
-.nav-actions{display:flex;align-items:center;gap:18px}
+.nav-actions{display:flex;align-items:center;gap:14px}
 .icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer;transition:.3s;font-size:15px}
 .icon-btn:hover{background:var(--ink);color:var(--cream)}
-.pill{background:var(--ink);color:var(--cream);padding:11px 22px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.05em;transition:.3s;border:1px solid var(--ink)}
+.pill{background:var(--ink);color:var(--cream);padding:11px 22px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.05em;transition:.3s;border:1px solid var(--ink);display:inline-block}
 .pill:hover{background:transparent;color:var(--ink)}
 .burger{display:none}
 
-/* ===== HERO ===== */
-.hero{position:relative;padding:60px 0 90px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:
-  radial-gradient(120% 80% at 80% 10%,rgba(192,102,60,.10),transparent 60%),
-  radial-gradient(90% 70% at 10% 90%,rgba(74,59,50,.10),transparent 60%);
-  pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;position:relative;z-index:2}
-.hero-word{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(60px,11vw,160px);line-height:.85;letter-spacing:-.02em}
-.hero-word.left{text-align:right;color:var(--brown)}
-.hero-word.right{text-align:left;color:var(--rust)}
-.hero-product{position:relative;width:min(360px,42vw)}
-.hero-product img{width:100%;filter:drop-shadow(var(--shadow));border-radius:8px}
-.hero-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:48px;gap:30px;flex-wrap:wrap;position:relative;z-index:2}
-.hero-meta p{max-width:380px;font-size:14px;opacity:.75}
-.cta-row{display:flex;align-items:center;gap:16px}
-.cta-row .pill{padding:14px 28px}
-.arrow-btn{width:52px;height:52px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:18px;transition:.3s}
-.arrow-btn:hover{background:var(--ink);color:var(--cream)}
+/* ===== HERO: interior image + top-right CTA ===== */
+.hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,33,27,.25) 0%,rgba(42,33,27,.05) 40%,rgba(42,33,27,.6) 100%);z-index:1}
+.hero-bottom{position:relative;z-index:3;padding:0 0 60px;width:100%}
+.hero-bottom .serif{color:var(--cream);font-weight:900;font-size:clamp(40px,7vw,92px);line-height:.9;letter-spacing:-.02em;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.hero-bottom .serif em{color:var(--rust);font-style:italic;font-weight:500}
+.scroll-cue{display:inline-flex;align-items:center;gap:10px;color:var(--cream);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-top:22px;opacity:.85}
+.scroll-cue i{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
-/* floating beans */
-.bean{position:absolute;font-size:22px;opacity:.55;z-index:1;animation:float 7s ease-in-out infinite}
-.bean:nth-child(1){top:18%;left:42%;animation-delay:0s}
-.bean:nth-child(2){top:30%;left:58%;animation-delay:1.2s;font-size:16px}
-.bean:nth-child(3){top:12%;left:55%;animation-delay:2.4s;font-size:28px}
-.bean:nth-child(4){top:42%;left:46%;animation-delay:.6s;font-size:14px}
-.bean:nth-child(5){top:8%;left:48%;animation-delay:1.8s}
-@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-26px) rotate(18deg)}}
+/* top-right CTA card */
+.hero-cta{position:absolute;top:26px;right:26px;z-index:4;max-width:330px;background:rgba(239,231,218,.94);backdrop-filter:blur(10px);padding:26px 26px 24px;border-radius:18px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.4)}
+.hero-cta .eyebrow{color:var(--rust)}
+.hero-cta p{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.35;margin:12px 0 18px;color:var(--brown)}
+.hero-cta .pill{padding:12px 24px}
 
-/* ===== SHOP INTERIOR ===== */
-.section{padding:90px 0}
-.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:46px}
-.section-head h2{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.02em}
-.section-head h2 em{color:var(--rust);font-style:italic;font-weight:500}
-.section-head p{max-width:340px;font-size:14px;opacity:.7}
-.interior-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.interior-item{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;cursor:pointer}
-.interior-item:nth-child(2){transform:translateY(28px)}
-.interior-item:nth-child(4){transform:translateY(28px)}
-.interior-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.interior-item:hover img{transform:scale(1.08)}
-.interior-item .tag{position:absolute;left:14px;bottom:14px;background:var(--cream);color:var(--ink);padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.05em}
-
-/* ===== MARQUEE MENU ===== */
-.marquee{background:var(--ink);color:var(--cream);padding:26px 0;overflow:hidden;border-block:1px solid rgba(239,231,218,.12)}
-.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 28s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-.marquee-track span{display:inline-flex;align-items:center;gap:14px;padding:0 34px;font-family:'Fraunces',serif;font-size:22px;font-weight:500;white-space:nowrap}
-.marquee-track span i{color:var(--rust);font-style:normal;font-size:14px}
-.marquee-track span b{color:var(--rust);font-weight:700;font-family:'Manrope',sans-serif;font-size:16px}
+/* ===== MARQUEE — 30% OFF (clickable → menu) ===== */
+.promo{display:block;background:var(--rust);color:var(--cream);padding:22px 0;overflow:hidden;cursor:pointer;position:relative}
+.promo-track{display:flex;width:max-content;animation:scroll 22s linear infinite}
+.promo:hover .promo-track{animation-play-state:paused}
+.promo-track span{display:inline-flex;align-items:center;gap:16px;padding:0 36px;font-family:'Fraunces',serif;font-size:24px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.promo-track span .pct{font-size:30px}
+.promo-track span .dot{font-size:14px;opacity:.7}
+.promo-hint{position:absolute;right:24px;top:50%;transform:translateY(-50%);background:var(--ink);color:var(--cream);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:8px 16px;border-radius:999px;z-index:2}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
+/* ===== MENU SECTION ===== */
+.menu-sec{padding:90px 0}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:46px}
+.menu-head h2{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.02em}
+.menu-head h2 em{color:var(--rust);font-style:italic;font-weight:500}
+.menu-head p{max-width:340px;font-size:14px;opacity:.7}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 50px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.row h3{font-family:'Fraunces',serif;font-weight:600;font-size:18px}
+.row small{display:block;opacity:.6;font-size:12px;font-weight:400}
+.row .price{font-weight:700;color:var(--rust);white-space:nowrap}
+.cat{grid-column:1/-1;font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:700;color:var(--brown);margin-top:18px}
+
 /* ===== FOOTER ===== */
-footer{padding:80px 0 30px}
-.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px;border-bottom:1px solid var(--line)}
-.footer-grid h4{font-family:'Fraunces',serif;font-size:20px;margin-bottom:18px}
+footer{background:var(--ink);color:var(--cream);padding:80px 0 30px}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(239,231,218,.15)}
+.footer-grid h4{font-family:'Fraunces',serif;font-size:20px;margin-bottom:18px;color:var(--cream)}
 .footer-grid ul{list-style:none;display:flex;flex-direction:column;gap:12px}
 .footer-grid a{font-size:14px;opacity:.7;transition:.25s}
 .footer-grid a:hover{opacity:1;color:var(--rust)}
 .footer-brand p{font-size:14px;opacity:.7;max-width:320px;margin:14px 0 22px}
 .socials{display:flex;gap:12px}
-.socials a{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:.3s}
-.socials a:hover{background:var(--ink);color:var(--cream);transform:translateY(-3px)}
+.socials a{width:40px;height:40px;border:1px solid rgba(239,231,218,.2);border-radius:50%;display:grid;place-items:center;transition:.3s;font-size:13px}
+.socials a:hover{background:var(--rust);color:var(--cream);transform:translateY(-3px)}
 .footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;font-size:13px;opacity:.6}
 
 /* ===== RESPONSIVE ===== */
@@ -122,17 +97,17 @@ footer{padding:80px 0 30px}
   .nav-links{display:none}
   .burger{display:grid}
   .nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--cream);padding:24px;gap:18px;border-bottom:1px solid var(--line)}
-  .hero-grid{grid-template-columns:1fr;text-align:center}
-  .hero-word.left,.hero-word.right{text-align:center;font-size:clamp(56px,18vw,110px)}
-  .hero-product{margin:10px auto;width:min(280px,70vw)}
-  .hero-meta{justify-content:center;text-align:center}
-  .interior-grid{grid-template-columns:repeat(2,1fr)}
-  .interior-item:nth-child(2),.interior-item:nth-child(4){transform:none}
+  .hero{min-height:88vh}
+  .hero-cta{position:static;max-width:100%;margin:0 0 24px}
+  .hero-bottom{padding-bottom:40px}
+  .menu-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:520px){
   .footer-grid{grid-template-columns:1fr}
   .nav-actions .pill{display:none}
+  .promo-track span{font-size:20px}
+  .promo-hint{display:none}
 }
 </style>
 </head>
@@ -141,111 +116,96 @@ footer{padding:80px 0 30px}
 <!-- ===== MAIN MENU ===== -->
 <header>
   <div class="container nav">
-    <a href="#" class="brand">BLOOM<span>.</span></a>
+    <a href="#home" class="brand">BLOOM<span>.</span></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">Home</a></li>
-      <li><a href="#interior">Interior</a></li>
       <li><a href="#menu">Menu</a></li>
+      <li><a href="#interior">Interior</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
       <button class="icon-btn" aria-label="Search">⌕</button>
-      <button class="icon-btn" aria-label="Bag">🛍</button>
-      <a href="#" class="pill">Sign In</a>
+      <a href="#menu" class="pill">Order</a>
       <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
     </div>
   </div>
 </header>
 
-<!-- ===== HERO ===== -->
+<!-- ===== HERO: interior image + top-right CTA ===== -->
 <section class="hero" id="home">
-  <div class="hero-bg"></div>
-  <span class="bean">🫘</span><span class="bean">🫘</span><span class="bean">🫘</span><span class="bean">🫘</span><span class="bean">🫘</span>
+  <img class="hero-bg"
+       src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=80"
+       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1800&q=80'"
+       alt="Inside BLOOM Coffee Shop">
+
+  <!-- CTA card, top-right -->
+  <aside class="hero-cta">
+    <span class="eyebrow">Bloom · Pour &amp; Play</span>
+    <p>A little pause, one cup of coffee, and moments worth savoring.</p>
+    <a href="#menu" class="pill">View the Menu →</a>
+  </aside>
+
+  <!-- bottom headline + swipe hint -->
+  <div class="hero-bottom">
+    <div class="container">
+      <h1 class="serif">Slow mornings,<br><em>strong</em> coffee.</h1>
+      <a class="scroll-cue" href="#promo">Swipe / scroll down <i>↓</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE: 30% OFF, click → menu ===== -->
+<a class="promo" id="promo" href="#menu" aria-label="30% off — go to menu">
+  <div class="promo-track">
+    <span><b class="pct">30% OFF</b> NOW <i class="dot">✦</i> TASTE THE DEAL <i class="dot">✦</i> LIMITED TIME <i class="dot">✦</i> TAP TO ORDER <i class="dot">✦</i></span>
+    <span><b class="pct">30% OFF</b> NOW <i class="dot">✦</i> TASTE THE DEAL <i class="dot">✦</i> LIMITED TIME <i class="dot">✦</i> TAP TO ORDER <i class="dot">✦</i></span>
+    <span><b class="pct">30% OFF</b> NOW <i class="dot">✦</i> TASTE THE DEAL <i class="dot">✦</i> LIMITED TIME <i class="dot">✦</i> TAP TO ORDER <i class="dot">✦</i></span>
+    <span><b class="pct">30% OFF</b> NOW <i class="dot">✦</i> TASTE THE DEAL <i class="dot">✦</i> LIMITED TIME <i class="dot">✦</i> TAP TO ORDER <i class="dot">✦</i></span>
+  </div>
+  <span class="promo-hint">Tap → Menu</span>
+</a>
+
+<!-- ===== MENU SECTION (destination of the marquee) ===== -->
+<section class="menu-sec" id="menu">
   <div class="container">
-    <div class="hero-grid">
-      <h1 class="hero-word left">GRIND</h1>
-      <div class="hero-product">
-        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=800&q=80" alt="Coffee grinder">
-      </div>
-      <h1 class="hero-word right">&amp; PLAY</h1>
+    <div class="menu-head">
+      <h2>The <em>Menu</em></h2>
+      <p>Poured with intention. Use code <b>BLOOM30</b> at checkout for 30% off.</p>
     </div>
-    <div class="hero-meta">
-      <p>Three little moments of calm, poured into every cup. Single-origin beans, roasted slow, served with intention.</p>
-      <div class="cta-row">
-        <a href="#menu" class="pill">Order Now</a>
-        <a href="#interior" class="arrow-btn" aria-label="Next">→</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== SHOP INTERIOR ===== -->
-<section class="section" id="interior">
-  <div class="container">
-    <div class="section-head">
-      <h2>The <em>Space</em><br>Between Sips</h2>
-      <p>Warm light, soft textures and the hum of the machine — a room built for lingering.</p>
-    </div>
-    <div class="interior-grid">
-      <div class="interior-item"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&q=80" alt=""><span class="tag">Cozy Corner</span></div>
-      <div class="interior-item"><img src="https://images.unsplash.com/photo-1559305616-3f9fcd3d1d5b?w=700&q=80" alt=""><span class="tag">Bar Counter</span></div>
-      <div class="interior-item"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=700&q=80" alt=""><span class="tag">Terrace</span></div>
-      <div class="interior-item"><img src="https://images.unsplash.com/photo-1453614512-6351652a8add?w=700&q=80" alt=""><span class="tag">Latte Art</span></div>
+    <div class="menu-grid">
+      <span class="cat">Espresso Bar</span>
+      <div class="row"><h3>Espresso<small>Single origin, bright &amp; clean</small></h3><span class="price">$3.00</span></div>
+      <div class="row"><h3>Cappuccino<small>Velvety milk, cocoa dust</small></h3><span class="price">$4.50</span></div>
+      <div class="row"><h3>Flat White<small>Double ristretto base</small></h3><span class="price">$4.50</span></div>
+      <div class="row"><h3>Mocha<small>Dark chocolate, steamed milk</small></h3><span class="price">$5.00</span></div>
+      <span class="cat">Cold &amp; Signature</span>
+      <div class="row"><h3>Cold Brew<small>18-hour steep, smooth</small></h3><span class="price">$5.00</span></div>
+      <div class="row"><h3>Matcha Latte<small>Ceremonial grade</small></h3><span class="price">$5.50</span></div>
+      <div class="row"><h3>Affogato<small>Espresso over gelato</small></h3><span class="price">$6.00</span></div>
+      <div class="row"><h3>Iced Coffee<small>Brewed bold, served cold</small></h3><span class="price">$4.00</span></div>
+      <span class="cat">Bakery</span>
+      <div class="row"><h3>Butter Croissant<small>Flaky, baked daily</small></h3><span class="price">$3.00</span></div>
+      <div class="row"><h3>Banana Bread<small>Walnut &amp; cinnamon</small></h3><span class="price">$3.50</span></div>
     </div>
   </div>
 </section>
 
-<!-- ===== MARQUEE MENU ===== -->
-<section class="marquee" id="menu">
-  <div class="marquee-track">
-    <span>Espresso <i>✦</i> <b>$3</b></span>
-    <span>Cappuccino <i>✦</i> <b>$4.5</b></span>
-    <span>Flat White <i>✦</i> <b>$4.5</b></span>
-    <span>Matcha Latte <i>✦</i> <b>$5.5</b></span>
-    <span>Cold Brew <i>✦</i> <b>$5</b></span>
-    <span>Mocha <i>✦</i> <b>$5</b></span>
-    <span>Croissant <i>✦</i> <b>$3</b></span>
-    <span>Affogato <i>✦</i> <b>$6</b></span>
-    <!-- duplicate for seamless loop -->
-    <span>Espresso <i>✦</i> <b>$3</b></span>
-    <span>Cappuccino <i>✦</i> <b>$4.5</b></span>
-    <span>Flat White <i>✦</i> <b>$4.5</b></span>
-    <span>Matcha Latte <i>✦</i> <b>$5.5</b></span>
-    <span>Cold Brew <i>✦</i> <b>$5</b></span>
-    <span>Mocha <i>✦</i> <b>$5</b></span>
-    <span>Croissant <i>✦</i> <b>$3</b></span>
-    <span>Affogato <i>✦</i> <b>$6</b></span>
-  </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
+<!-- ===== FOOTER MENU ===== -->
 <footer id="contact">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="#" class="brand">BLOOM<span>.</span></a>
+        <a href="#home" class="brand">BLOOM<span>.</span></a>
         <p>Specialty coffee, slow mornings and a corner made for you. Roasted fresh every week.</p>
-        <div class="socials">
-          <a href="#">IG</a><a href="#">FB</a><a href="#">X</a><a href="#">TT</a>
-        </div>
+        <div class="socials"><a href="#">IG</a><a href="#">FB</a><a href="#">X</a><a href="#">TT</a></div>
       </div>
       <div>
         <h4>Explore</h4>
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#interior">Interior</a></li>
-          <li><a href="#menu">Menu</a></li>
-          <li><a href="#">Gallery</a></li>
-        </ul>
+        <ul><li><a href="#home">Home</a></li><li><a href="#menu">Menu</a></li><li><a href="#interior">Interior</a></li><li><a href="#promo">Offers</a></li></ul>
       </div>
       <div>
         <h4>Company</h4>
-        <ul>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="#">Wholesale</a></li>
-          <li><a href="#">Press</a></li>
-        </ul>
+        <ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Wholesale</a></li><li><a href="#">Press</a></li></ul>
       </div>
       <div>
         <h4>Visit Us</h4>
@@ -265,10 +225,9 @@ footer{padding:80px 0 30px}
 </footer>
 
 <script>
-const burger=document.getElementById('burger');
-const navLinks=document.getElementById('navLinks');
-burger.addEventListener('click',()=>navLinks.classList.toggle('open'));
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+const burger=document.getElementById('burger'),nav=document.getElementById('navLinks');
+burger.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 </script>
 </body>
 </html>
