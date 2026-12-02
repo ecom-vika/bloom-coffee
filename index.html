@@ -1,607 +1,847 @@
-{% comment %}
-  Restaurant Landing Page - Modern, 3D, Interactive
-{% endcomment %}
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BurgerHub - Fast Food, Better Mood</title>
 <style>
-  /* ========== RESET & BASE ========== */
-  .rld-page * { margin: 0; padding: 0; box-sizing: border-box; }
-  .rld-page {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #1a1a1a;
-    overflow-x: hidden;
-    background: #faf7f2;
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   }
-  .rld-page img { max-width: 100%; display: block; }
-  .rld-page a { text-decoration: none; color: inherit; }
 
-  /* ========== HERO ========== */
-  .rld-hero {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #1a0f0a 0%, #3d1f12 100%);
-    color: #fff;
+  body {
+    background: #f5f5f5;
+    color: #222;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: #1a1a1a;
+    padding: 15px 60px;
     display: flex;
     align-items: center;
-    padding: 80px 5%;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: #e63946;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  nav {
+    display: flex;
+    gap: 30px;
+  }
+
+  nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s;
+  }
+
+  nav a:hover, nav a.active {
+    color: #fff;
+  }
+
+  nav a.active {
+    border-bottom: 2px solid #e63946;
+    padding-bottom: 5px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .header-actions .icon-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #e63946;
+    color: #fff;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .order-btn {
+    background: #e63946;
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .order-btn:hover {
+    background: #c1121f;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 50%, #1a1a1a 100%);
+    padding: 60px 60px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     position: relative;
     overflow: hidden;
   }
-  .rld-hero::before {
+
+  .hero::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 70% 50%, rgba(255,150,50,0.15), transparent 60%);
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 70% 50%, rgba(230, 57, 70, 0.15), transparent 60%);
   }
-  .rld-hero-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-    position: relative;
-    z-index: 2;
-    width: 100%;
-  }
-  .rld-hero-text h1 {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 24px;
-    letter-spacing: -0.02em;
-  }
-  .rld-hero-text h1 span {
-    background: linear-gradient(90deg, #ff8a3d, #ffb84d);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .rld-hero-text p {
-    font-size: 1.15rem;
-    opacity: 0.85;
-    margin-bottom: 36px;
+
+  .hero-content {
     max-width: 500px;
-    line-height: 1.6;
+    z-index: 2;
   }
-  .rld-hero-cta {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .rld-btn {
-    padding: 16px 32px;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 1rem;
-    cursor: pointer;
-    border: none;
-    transition: all 0.3s ease;
+
+  .tagline {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-  }
-  .rld-btn-primary {
-    background: linear-gradient(135deg, #ff8a3d, #ff6a1a);
-    color: #fff;
-    box-shadow: 0 10px 30px rgba(255,106,26,0.4);
-  }
-  .rld-btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 40px rgba(255,106,26,0.6);
-  }
-  .rld-btn-secondary {
     background: rgba(255,255,255,0.1);
-    color: #fff;
     border: 1px solid rgba(255,255,255,0.2);
-    backdrop-filter: blur(10px);
-  }
-  .rld-btn-secondary:hover { background: rgba(255,255,255,0.2); }
-
-  /* 3D Hero Image */
-  .rld-hero-visual {
-    perspective: 1000px;
-    display: flex;
-    justify-content: center;
-  }
-  .rld-hero-3d {
-    width: 100%;
-    max-width: 500px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #ffb84d, #ff6a1a 60%, #8b2500);
-    box-shadow:
-      0 30px 80px rgba(0,0,0,0.5),
-      inset -20px -20px 60px rgba(0,0,0,0.4),
-      inset 20px 20px 60px rgba(255,255,255,0.1);
-    transform-style: preserve-3d;
-    transition: transform 0.3s ease;
-    position: relative;
-    animation: rld-float 6s ease-in-out infinite;
-  }
-  .rld-hero-3d::after {
-    content: '🍽️';
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 8rem;
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
-  }
-  @keyframes rld-float {
-    0%, 100% { transform: translateY(0) rotateY(0deg); }
-    50% { transform: translateY(-20px) rotateY(10deg); }
-  }
-
-  /* ========== SECTIONS COMMON ========== */
-  .rld-section {
-    padding: 100px 5%;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-  .rld-section-title {
-    text-align: center;
-    margin-bottom: 60px;
-  }
-  .rld-section-title .rld-tag {
-    display: inline-block;
-    padding: 6px 16px;
-    background: rgba(255,138,61,0.1);
-    color: #ff6a1a;
-    border-radius: 50px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 16px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .rld-section-title h2 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 800;
-    color: #1a1a1a;
-    letter-spacing: -0.02em;
-  }
-
-  /* ========== MENU SECTION ========== */
-  .rld-menu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 30px;
-  }
-  .rld-menu-card {
-    background: #fff;
-    border-radius: 24px;
-    padding: 30px;
-    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-    cursor: pointer;
-    border: 1px solid rgba(0,0,0,0.05);
-    position: relative;
-    overflow: hidden;
-  }
-  .rld-menu-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 4px;
-    background: linear-gradient(90deg, #ff8a3d, #ffb84d);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s ease;
-  }
-  .rld-menu-card:hover::before { transform: scaleX(1); }
-  .rld-menu-card:hover {
-    transform: translateY(-10px) rotateX(2deg);
-    box-shadow: 0 30px 60px rgba(0,0,0,0.12);
-  }
-  .rld-menu-emoji {
-    font-size: 4rem;
-    margin-bottom: 20px;
-    display: inline-block;
-    transition: transform 0.4s ease;
-  }
-  .rld-menu-card:hover .rld-menu-emoji {
-    transform: rotate(-10deg) scale(1.1);
-  }
-  .rld-menu-card h3 {
-    font-size: 1.4rem;
-    margin-bottom: 10px;
-    font-weight: 700;
-  }
-  .rld-menu-card p {
-    color: #666;
-    line-height: 1.6;
-    margin-bottom: 20px;
-    font-size: 0.95rem;
-  }
-  .rld-menu-price {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: #ff6a1a;
-  }
-
-  /* ========== STORY SECTION ========== */
-  .rld-story {
-    background: #1a0f0a;
+    padding: 8px 18px;
+    border-radius: 25px;
     color: #fff;
-    padding: 100px 5%;
-    position: relative;
-    overflow: hidden;
-  }
-  .rld-story-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-  }
-  .rld-story-visual {
-    aspect-ratio: 4/5;
-    border-radius: 24px;
-    background: linear-gradient(135deg, #ff8a3d, #8b2500);
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
-  }
-  .rld-story-visual::after {
-    content: '👨‍🍳';
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10rem;
-  }
-  .rld-story h2 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    margin-bottom: 24px;
-    font-weight: 800;
-    line-height: 1.2;
-  }
-  .rld-story p {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    opacity: 0.85;
+    font-size: 14px;
     margin-bottom: 20px;
   }
 
-  /* ========== TESTIMONIALS ========== */
-  .rld-testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-  }
-  .rld-testimonial {
-    background: #fff;
-    padding: 36px;
-    border-radius: 24px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
-    transition: transform 0.3s ease;
-  }
-  .rld-testimonial:hover { transform: translateY(-5px); }
-  .rld-stars { color: #ffb84d; font-size: 1.2rem; margin-bottom: 16px; }
-  .rld-testimonial p {
-    font-size: 1.05rem;
-    line-height: 1.7;
-    color: #444;
+  .hero h1 {
+    color: #fff;
+    font-size: 56px;
+    line-height: 1.1;
     margin-bottom: 20px;
+  }
+
+  .hero h1 .highlight {
+    color: #ffd700;
     font-style: italic;
   }
-  .rld-author {
+
+  .hero p {
+    color: #ccc;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .btn-primary {
+    background: #e63946;
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
+    transition: all 0.3s;
   }
-  .rld-avatar {
-    width: 48px; height: 48px;
+
+  .btn-primary:hover {
+    background: #c1121f;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    background: #fff;
+    color: #1a1a1a;
+  }
+
+  .hero-features {
+    display: flex;
+    gap: 30px;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 14px;
+  }
+
+  .feature-icon {
+    width: 35px;
+    height: 35px;
+    background: rgba(255,215,0,0.15);
     border-radius: 50%;
-    background: linear-gradient(135deg, #ff8a3d, #ff6a1a);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
-    font-weight: 700;
-  }
-  .rld-author-name { font-weight: 700; }
-  .rld-author-role { font-size: 0.85rem; color: #888; }
-
-  /* ========== CTA SECTION ========== */
-  .rld-cta-section {
-    background: linear-gradient(135deg, #ff8a3d, #ff6a1a);
-    padding: 80px 5%;
-    text-align: center;
-    color: #fff;
-  }
-  .rld-cta-section h2 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    margin-bottom: 20px;
-    font-weight: 800;
-  }
-  .rld-cta-section p {
-    font-size: 1.15rem;
-    margin-bottom: 32px;
-    opacity: 0.95;
-  }
-  .rld-cta-section .rld-btn-primary {
-    background: #fff;
-    color: #ff6a1a;
+    font-size: 18px;
   }
 
-  /* ========== FOOTER ========== */
-  .rld-footer {
-    background: #0f0806;
-    color: #fff;
-    padding: 60px 5% 30px;
-    text-align: center;
-  }
-  .rld-footer-grid {
-    max-width: 1200px;
-    margin: 0 auto 40px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 40px;
-    text-align: left;
-  }
-  .rld-footer h4 {
-    margin-bottom: 16px;
-    color: #ff8a3d;
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-  .rld-footer a, .rld-footer p {
-    display: block;
-    margin-bottom: 10px;
-    opacity: 0.7;
-    font-size: 0.95rem;
-    transition: opacity 0.2s;
-  }
-  .rld-footer a:hover { opacity: 1; color: #ff8a3d; }
-  .rld-footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 24px;
-    opacity: 0.5;
-    font-size: 0.85rem;
+  .hero-image {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 20px;
   }
 
-  /* ========== STICKY MOBILE CTA ========== */
-  .rld-sticky-cta {
-    display: none;
-    position: fixed;
+  .burger-visual {
+    width: 400px;
+    height: 400px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .burger-main {
+    font-size: 280px;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .drink-cup {
+    position: absolute;
+    right: -30px;
+    top: 20px;
+    font-size: 120px;
+  }
+
+  .fries-box {
+    position: absolute;
+    right: -60px;
     bottom: 20px;
+    font-size: 100px;
+  }
+
+  .steam {
+    position: absolute;
+    top: -20px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 999;
-    padding: 14px 28px;
-    background: linear-gradient(135deg, #ff8a3d, #ff6a1a);
+    font-size: 40px;
+    opacity: 0.6;
+    animation: steam 2s ease-in-out infinite;
+  }
+
+  @keyframes steam {
+    0%, 100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 0.7; transform: translateX(-50%) translateY(-10px); }
+  }
+
+  /* ===== CATEGORIES ===== */
+  .categories {
+    background: #fff;
+    margin: -40px 60px 0;
+    border-radius: 20px;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 3;
+  }
+
+  .category-card {
+    background: #f9f9f9;
+    border-radius: 15px;
+    padding: 20px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+  }
+
+  .category-card:hover, .category-card.active {
+    border-color: #e63946;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(230,57,70,0.2);
+  }
+
+  .category-emoji {
+    font-size: 50px;
+    margin-bottom: 10px;
+  }
+
+  .category-card h4 {
+    font-size: 14px;
+    color: #333;
+  }
+
+  /* ===== DEALS SECTION ===== */
+  .deals-section {
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .deals-info h3 {
+    color: #e63946;
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .deals-info h2 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .deals-info h2 .highlight {
+    color: #e63946;
+    font-style: italic;
+  }
+
+  .deals-info p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 25px;
+  }
+
+  .view-all-btn {
+    background: transparent;
+    color: #e63946;
+    border: 2px solid #e63946;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .view-all-btn:hover {
+    background: #e63946;
     color: #fff;
-    border-radius: 50px;
-    font-weight: 700;
-    box-shadow: 0 10px 30px rgba(255,106,26,0.5);
-    animation: rld-pulse 2s infinite;
-  }
-  @keyframes rld-pulse {
-    0%, 100% { box-shadow: 0 10px 30px rgba(255,106,26,0.5); }
-    50% { box-shadow: 0 10px 40px rgba(255,106,26,0.8); }
   }
 
-  /* ========== SCROLL ANIMATIONS ========== */
-  .rld-fade-up {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .rld-fade-up.visible {
-    opacity: 1;
-    transform: translateY(0);
+  .deals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
   }
 
-  /* ========== RESPONSIVE ========== */
-  @media (max-width: 900px) {
-    .rld-hero-inner, .rld-story-inner { grid-template-columns: 1fr; }
-    .rld-hero { padding: 100px 5% 60px; text-align: center; }
-    .rld-hero-text p { margin-left: auto; margin-right: auto; }
-    .rld-hero-cta { justify-content: center; }
-    .rld-hero-visual { order: -1; }
-    .rld-hero-3d { max-width: 300px; }
-    .rld-sticky-cta { display: block; }
-    .rld-section { padding: 60px 5%; }
+  .deal-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    position: relative;
+    transition: transform 0.3s;
+  }
+
+  .deal-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .deal-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .badge-popular { background: #ffd700; color: #333; }
+  .badge-save { background: #e63946; }
+  .badge-new { background: #ffd700; color: #333; }
+
+  .deal-image {
+    text-align: center;
+    font-size: 100px;
+    margin: 20px 0 15px;
+  }
+
+  .deal-card h4 {
+    font-size: 20px;
+    margin-bottom: 5px;
+  }
+
+  .deal-card .description {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+
+  .deal-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .price-current {
+    color: #e63946;
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .price-old {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 14px;
+    margin-left: 10px;
+  }
+
+  .add-btn {
+    background: #e63946;
+    color: #fff;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .add-btn:hover {
+    background: #c1121f;
+    transform: scale(1.1);
+  }
+
+  /* ===== BENEFITS ===== */
+  .benefits {
+    padding: 40px 60px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    background: #fff;
+    margin: 0 60px;
+    border-radius: 20px;
+  }
+
+  .benefit {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .benefit-icon {
+    font-size: 35px;
+    color: #e63946;
+  }
+
+  .benefit h4 {
+    font-size: 16px;
+    margin-bottom: 3px;
+  }
+
+  .benefit p {
+    color: #888;
+    font-size: 13px;
+  }
+
+  /* ===== CTA BANNER ===== */
+  .cta-banner {
+    margin: 40px 60px;
+    background: linear-gradient(135deg, #e63946 0%, #c1121f 100%);
+    border-radius: 25px;
+    padding: 50px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .cta-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    z-index: 2;
+  }
+
+  .delivery-rider {
+    font-size: 120px;
+  }
+
+  .cta-text h2 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  .cta-right {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 2;
+  }
+
+  .cta-order-btn {
+    background: #fff;
+    color: #e63946;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+  }
+
+  .cta-order-btn:hover {
+    transform: scale(1.05);
+  }
+
+  .check-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #1a1a1a;
+    color: #888;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .hero { flex-direction: column; text-align: center; }
+    .hero-content { max-width: 100%; }
+    .hero-buttons { justify-content: center; }
+    .hero-features { justify-content: center; }
+    .categories { grid-template-columns: repeat(3, 1fr); margin: -40px 20px 0; }
+    .deals-section { grid-template-columns: 1fr; padding: 40px 20px; }
+    .deals-grid { grid-template-columns: 1fr; }
+    .benefits { grid-template-columns: repeat(2, 1fr); margin: 0 20px; }
+    .cta-banner { flex-direction: column; text-align: center; margin: 40px 20px; }
+    header { padding: 15px 20px; }
+    nav { display: none; }
   }
 </style>
+</head>
+<body>
 
-<div class="rld-page">
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🍔</div>
+    <span>BurgerHub</span>
+  </div>
+  <nav>
+    <a href="#" class="active">Home</a>
+    <a href="#">Menu</a>
+    <a href="#">Deals</a>
+    <a href="#">About</a>
+    <a href="#">Locations</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn">🔍</button>
+    <button class="icon-btn">
+      🛒
+      <span class="cart-badge">2</span>
+    </button>
+    <button class="order-btn">Order Now →</button>
+  </div>
+</header>
 
-  <!-- HERO -->
-  <section class="rld-hero">
-    <div class="rld-hero-inner">
-      <div class="rld-hero-text rld-fade-up">
-        <h1>Taste the <span>Extraordinary</span><br>Every Single Day</h1>
-        <p>Experience culinary artistry crafted with passion. Fresh ingredients, bold flavors, and unforgettable moments — delivered to your table or your door.</p>
-        <div class="rld-hero-cta">
-          <a href="#menu" class="rld-btn rld-btn-primary">Order Now →</a>
-          <a href="#story" class="rld-btn rld-btn-secondary">Our Story</a>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="tagline">🍔 Fast Food, Better Mood</div>
+    <h1>Delicious Burgers & More <span class="highlight">Delivered Fast</span></h1>
+    <p>Juicy burgers, crispy fries, tasty chicken, and your favorite fast food — all in one place.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary">Order Online →</button>
+      <button class="btn-secondary">▶ View Menu</button>
+    </div>
+    <div class="hero-features">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <div><strong>Fast</strong><br>Delivery</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🏆</div>
+        <div><strong>Fresh</strong><br>Ingredients</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🛎️</div>
+        <div><strong>Best</strong><br>Quality</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="burger-visual">
+      <div class="steam">♨️</div>
+      <div class="burger-main">🍔</div>
+      <div class="drink-cup">🥤</div>
+      <div class="fries-box">🍟</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="category-card active">
+    <div class="category-emoji">🍔</div>
+    <h4>Burgers</h4>
+  </div>
+  <div class="category-card">
+    <div class="category-emoji">🍗</div>
+    <h4>Chicken</h4>
+  </div>
+  <div class="category-card">
+    <div class="category-emoji">🍟</div>
+    <h4>Fries</h4>
+  </div>
+  <div class="category-card">
+    <div class="category-emoji">🍕</div>
+    <h4>Pizza</h4>
+  </div>
+  <div class="category-card">
+    <div class="category-emoji">🥤</div>
+    <h4>Drinks</h4>
+  </div>
+  <div class="category-card">
+    <div class="category-emoji">🍨</div>
+    <h4>Desserts</h4>
+  </div>
+</section>
+
+<!-- DEALS -->
+<section class="deals-section">
+  <div class="deals-info">
+    <h3>Our Specials</h3>
+    <h2>Featured Deals You'll <span class="highlight">Love</span></h2>
+    <p>Tasty combos, bigger savings, and all your favorites.</p>
+    <button class="view-all-btn">View All Deals →</button>
+  </div>
+  <div class="deals-grid">
+    <div class="deal-card">
+      <span class="deal-badge badge-popular">⭐ Most Popular</span>
+      <div class="deal-image">🍔🍟🥤</div>
+      <h4>Burger Combo</h4>
+      <p class="description">Burger + Fries + Drink</p>
+      <div class="deal-price">
+        <div>
+          <span class="price-current">$9.99</span>
+          <span class="price-old">$12.99</span>
         </div>
-      </div>
-      <div class="rld-hero-visual rld-fade-up">
-        <div class="rld-hero-3d" id="hero3d"></div>
+        <button class="add-btn">+</button>
       </div>
     </div>
-  </section>
-
-  <!-- MENU -->
-  <section class="rld-section" id="menu">
-    <div class="rld-section-title rld-fade-up">
-      <span class="rld-tag">Our Specialties</span>
-      <h2>Signature Dishes</h2>
-    </div>
-    <div class="rld-menu-grid">
-      <div class="rld-menu-card rld-fade-up">
-        <div class="rld-menu-emoji">🍝</div>
-        <h3>Truffle Pasta</h3>
-        <p>Handmade pasta with black truffle, parmesan cream, and fresh herbs.</p>
-        <div class="rld-menu-price">$28</div>
-      </div>
-      <div class="rld-menu-card rld-fade-up">
-        <div class="rld-menu-emoji">🥩</div>
-        <h3>Wagyu Steak</h3>
-        <p>A5 grade wagyu, grilled to perfection with seasonal vegetables.</p>
-        <div class="rld-menu-price">$65</div>
-      </div>
-      <div class="rld-menu-card rld-fade-up">
-        <div class="rld-menu-emoji">🍣</div>
-        <h3>Omakase Sushi</h3>
-        <p>Chef's selection of 12 pieces, featuring the freshest catch of the day.</p>
-        <div class="rld-menu-price">$85</div>
-      </div>
-      <div class="rld-menu-card rld-fade-up">
-        <div class="rld-menu-emoji">🍰</div>
-        <h3>Molten Chocolate</h3>
-        <p>Warm chocolate cake with vanilla bean ice cream and berry coulis.</p>
-        <div class="rld-menu-price">$14</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STORY -->
-  <section class="rld-story" id="story">
-    <div class="rld-story-inner">
-      <div class="rld-story-visual rld-fade-up"></div>
-      <div class="rld-fade-up">
-        <span class="rld-tag" style="background: rgba(255,138,61,0.2); color: #ffb84d;">Our Story</span>
-        <h2>Crafted with Passion Since 2010</h2>
-        <p>What started as a small family kitchen has grown into a culinary destination loved by thousands. Every dish tells a story of tradition, innovation, and love for food.</p>
-        <p>Our chefs source only the finest local ingredients, transforming them into unforgettable experiences that bring people together.</p>
-        <a href="#cta" class="rld-btn rld-btn-primary" style="margin-top: 20px;">Reserve a Table</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="rld-section">
-    <div class="rld-section-title rld-fade-up">
-      <span class="rld-tag">Reviews</span>
-      <h2>What Our Guests Say</h2>
-    </div>
-    <div class="rld-testimonials-grid">
-      <div class="rld-testimonial rld-fade-up">
-        <div class="rld-stars">★★★★★</div>
-        <p>"Absolutely incredible experience. The truffle pasta is the best I've ever had. Will definitely be coming back!"</p>
-        <div class="rld-author">
-          <div class="rld-avatar">SM</div>
-          <div>
-            <div class="rld-author-name">Sarah Mitchell</div>
-            <div class="rld-author-role">Food Critic</div>
-          </div>
+    <div class="deal-card">
+      <span class="deal-badge badge-save">Save 20%</span>
+      <div class="deal-image">🍗🍟🥤</div>
+      <h4>Chicken Combo</h4>
+      <p class="description">Chicken + Fries + Drink</p>
+      <div class="deal-price">
+        <div>
+          <span class="price-current">$8.99</span>
+          <span class="price-old">$11.99</span>
         </div>
+        <button class="add-btn">+</button>
       </div>
-      <div class="rld-testimonial rld-fade-up">
-        <div class="rld-stars">★★★★★</div>
-        <p>"The ambiance, the service, the food — everything was perfect. A truly memorable evening with my family."</p>
-        <div class="rld-author">
-          <div class="rld-avatar">JD</div>
-          <div>
-            <div class="rld-author-name">James Davis</div>
-            <div class="rld-author-role">Regular Guest</div>
-          </div>
+    </div>
+    <div class="deal-card">
+      <span class="deal-badge badge-new">✨ New</span>
+      <div class="deal-image">🍕🥤</div>
+      <h4>Pizza Combo</h4>
+      <p class="description">Medium Pizza + Drink</p>
+      <div class="deal-price">
+        <div>
+          <span class="price-current">$12.99</span>
+          <span class="price-old">$15.99</span>
         </div>
-      </div>
-      <div class="rld-testimonial rld-fade-up">
-        <div class="rld-stars">★★★★★</div>
-        <p>"From the first bite to the last, pure perfection. The chef truly understands the art of fine dining."</p>
-        <div class="rld-author">
-          <div class="rld-avatar">EL</div>
-          <div>
-            <div class="rld-author-name">Emma Lopez</div>
-            <div class="rld-author-role">Verified Diner</div>
-          </div>
-        </div>
+        <button class="add-btn">+</button>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- CTA -->
-  <section class="rld-cta-section" id="cta">
-    <div class="rld-fade-up">
-      <h2>Ready for an Unforgettable Meal?</h2>
-      <p>Book your table now or order online for delivery.</p>
-      <a href="#" class="rld-btn rld-btn-primary">Reserve a Table →</a>
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="benefit">
+    <div class="benefit-icon">🚚</div>
+    <div>
+      <h4>Free Delivery</h4>
+      <p>On orders over $20</p>
     </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="rld-footer">
-    <div class="rld-footer-grid">
-      <div>
-        <h4>Visit Us</h4>
-        <p>123 Culinary Street</p>
-        <p>New York, NY 10001</p>
-      </div>
-      <div>
-        <h4>Hours</h4>
-        <p>Mon - Fri: 11am - 11pm</p>
-        <p>Sat - Sun: 10am - 12am</p>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <a href="tel:+1234567890">+1 (234) 567-890</a>
-        <a href="mailto:hello@restaurant.com">hello@restaurant.com</a>
-      </div>
-      <div>
-        <h4>Follow</h4>
-        <a href="#">Instagram</a>
-        <a href="#">Facebook</a>
-        <a href="#">TikTok</a>
-      </div>
+  </div>
+  <div class="benefit">
+    <div class="benefit-icon">🎁</div>
+    <div>
+      <h4>Exciting Deals</h4>
+      <p>Every day</p>
     </div>
-    <div class="rld-footer-bottom">
-      © 2026 Restaurant Name. All rights reserved.
+  </div>
+  <div class="benefit">
+    <div class="benefit-icon">⏰</div>
+    <div>
+      <h4>Quick & Easy</h4>
+      <p>Order in minutes</p>
     </div>
-  </footer>
+  </div>
+  <div class="benefit">
+    <div class="benefit-icon">🛡️</div>
+    <div>
+      <h4>Safe & Secure</h4>
+      <p>Multiple payment options</p>
+    </div>
+  </div>
+</section>
 
-  <!-- STICKY MOBILE CTA -->
-  <a href="#cta" class="rld-sticky-cta">📞 Book a Table</a>
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-left">
+    <div class="delivery-rider">🛵</div>
+    <div class="cta-text">
+      <h2>Get Your Favorite<br>Fast Food at<br>Your Doorstep</h2>
+    </div>
+  </div>
+  <div class="cta-right">
+    <button class="cta-order-btn">Order Now →</button>
+    <div class="check-area">📍 Check Delivery Area</div>
+  </div>
+</section>
 
-</div>
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 BurgerHub. All rights reserved. 🍔 Fast Food, Better Mood</p>
+</footer>
 
 <script>
-  // Scroll fade-in animations
-  (function() {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.rld-fade-up').forEach(el => observer.observe(el));
-  })();
-
-  // 3D tilt effect on hero visual
-  (function() {
-    const hero3d = document.getElementById('hero3d');
-    if (!hero3d) return;
-    const heroSection = hero3d.closest('.rld-hero');
-
-    heroSection.addEventListener('mousemove', (e) => {
-      const rect = heroSection.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      hero3d.style.transform = `rotateY(${x * 20}deg) rotateX(${-y * 20}deg) translateY(-10px)`;
+  // Category selection
+  document.querySelectorAll('.category-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
     });
+  });
 
-    heroSection.addEventListener('mouseleave', () => {
-      hero3d.style.transform = '';
+  // Add to cart animation
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = '✓';
+      this.style.background = '#28a745';
+      setTimeout(() => {
+        this.textContent = '+';
+        this.style.background = '#e63946';
+      }, 1000);
+
+      // Update cart badge
+      const badge = document.querySelector('.cart-badge');
+      badge.textContent = parseInt(badge.textContent) + 1;
     });
-  })();
+  });
 
-  // Smooth scroll for anchor links
-  document.querySelectorAll('.rld-page a[href^="#"]').forEach(link => {
-    link.addEventListener('click', (e) => {
-      const target = document.querySelector(link.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+  // Smooth scroll for nav links
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Order buttons
+  document.querySelectorAll('.order-btn, .btn-primary, .cta-order-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      alert('🍔 Պատվերը ընդունված է! Շուտով կկապվենք ձեզ հետ:');
     });
   });
 </script>
+
+</body>
+</html>
