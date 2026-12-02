@@ -1,233 +1,607 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BLOOM — Pour & Play | Specialty Coffee</title>
-<meta name="description" content="A little pause, one cup of coffee, and moments worth savoring.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+{% comment %}
+  Restaurant Landing Page - Modern, 3D, Interactive
+{% endcomment %}
+
 <style>
-:root{
-  --cream:#EFE7DA; --cream-2:#E6DBC8; --ink:#2A211B;
-  --brown:#4A3B32; --rust:#C0663C; --line:rgba(42,33,27,.15);
-  --shadow:0 30px 60px rgba(42,33,27,.22);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Manrope',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
-img{display:block;max-width:100%}
-a{text-decoration:none;color:inherit}
-.container{width:min(1280px,92%);margin-inline:auto}
-.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;opacity:.6}
-.serif{font-family:'Fraunces',serif}
+  /* ========== RESET & BASE ========== */
+  .rld-page * { margin: 0; padding: 0; box-sizing: border-box; }
+  .rld-page {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1a1a1a;
+    overflow-x: hidden;
+    background: #faf7f2;
+  }
+  .rld-page img { max-width: 100%; display: block; }
+  .rld-page a { text-decoration: none; color: inherit; }
 
-/* ===== MAIN MENU ===== */
-header{position:sticky;top:0;z-index:100;background:rgba(239,231,218,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.brand{font-family:'Fraunces',serif;font-weight:700;font-size:22px;letter-spacing:.02em}
-.brand span{color:var(--rust)}
-.nav-links{display:flex;gap:34px;list-style:none}
-.nav-links a{font-size:14px;font-weight:500;letter-spacing:.04em;position:relative;padding:4px 0}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .35s}
-.nav-links a:hover::after{width:100%}
-.nav-actions{display:flex;align-items:center;gap:14px}
-.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer;transition:.3s;font-size:15px}
-.icon-btn:hover{background:var(--ink);color:var(--cream)}
-.pill{background:var(--ink);color:var(--cream);padding:11px 22px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.05em;transition:.3s;border:1px solid var(--ink);display:inline-block}
-.pill:hover{background:transparent;color:var(--ink)}
-.burger{display:none}
+  /* ========== HERO ========== */
+  .rld-hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a0f0a 0%, #3d1f12 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 80px 5%;
+    position: relative;
+    overflow: hidden;
+  }
+  .rld-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 50%, rgba(255,150,50,0.15), transparent 60%);
+  }
+  .rld-hero-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+  .rld-hero-text h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .rld-hero-text h1 span {
+    background: linear-gradient(90deg, #ff8a3d, #ffb84d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .rld-hero-text p {
+    font-size: 1.15rem;
+    opacity: 0.85;
+    margin-bottom: 36px;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+  .rld-hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .rld-btn {
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rld-btn-primary {
+    background: linear-gradient(135deg, #ff8a3d, #ff6a1a);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(255,106,26,0.4);
+  }
+  .rld-btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255,106,26,0.6);
+  }
+  .rld-btn-secondary {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+  }
+  .rld-btn-secondary:hover { background: rgba(255,255,255,0.2); }
 
-/* ===== HERO: interior image + top-right CTA ===== */
-.hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;overflow:hidden}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,33,27,.25) 0%,rgba(42,33,27,.05) 40%,rgba(42,33,27,.6) 100%);z-index:1}
-.hero-bottom{position:relative;z-index:3;padding:0 0 60px;width:100%}
-.hero-bottom .serif{color:var(--cream);font-weight:900;font-size:clamp(40px,7vw,92px);line-height:.9;letter-spacing:-.02em;text-shadow:0 6px 30px rgba(0,0,0,.35)}
-.hero-bottom .serif em{color:var(--rust);font-style:italic;font-weight:500}
-.scroll-cue{display:inline-flex;align-items:center;gap:10px;color:var(--cream);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-top:22px;opacity:.85}
-.scroll-cue i{animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  /* 3D Hero Image */
+  .rld-hero-visual {
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+  }
+  .rld-hero-3d {
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffb84d, #ff6a1a 60%, #8b2500);
+    box-shadow:
+      0 30px 80px rgba(0,0,0,0.5),
+      inset -20px -20px 60px rgba(0,0,0,0.4),
+      inset 20px 20px 60px rgba(255,255,255,0.1);
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+    position: relative;
+    animation: rld-float 6s ease-in-out infinite;
+  }
+  .rld-hero-3d::after {
+    content: '🍽️';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+  }
+  @keyframes rld-float {
+    0%, 100% { transform: translateY(0) rotateY(0deg); }
+    50% { transform: translateY(-20px) rotateY(10deg); }
+  }
 
-/* top-right CTA card */
-.hero-cta{position:absolute;top:26px;right:26px;z-index:4;max-width:330px;background:rgba(239,231,218,.94);backdrop-filter:blur(10px);padding:26px 26px 24px;border-radius:18px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.4)}
-.hero-cta .eyebrow{color:var(--rust)}
-.hero-cta p{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.35;margin:12px 0 18px;color:var(--brown)}
-.hero-cta .pill{padding:12px 24px}
+  /* ========== SECTIONS COMMON ========== */
+  .rld-section {
+    padding: 100px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .rld-section-title {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .rld-section-title .rld-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(255,138,61,0.1);
+    color: #ff6a1a;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .rld-section-title h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: #1a1a1a;
+    letter-spacing: -0.02em;
+  }
 
-/* ===== MARQUEE — 30% OFF (clickable → menu) ===== */
-.promo{display:block;background:var(--rust);color:var(--cream);padding:22px 0;overflow:hidden;cursor:pointer;position:relative}
-.promo-track{display:flex;width:max-content;animation:scroll 22s linear infinite}
-.promo:hover .promo-track{animation-play-state:paused}
-.promo-track span{display:inline-flex;align-items:center;gap:16px;padding:0 36px;font-family:'Fraunces',serif;font-size:24px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
-.promo-track span .pct{font-size:30px}
-.promo-track span .dot{font-size:14px;opacity:.7}
-.promo-hint{position:absolute;right:24px;top:50%;transform:translateY(-50%);background:var(--ink);color:var(--cream);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:8px 16px;border-radius:999px;z-index:2}
-@keyframes scroll{to{transform:translateX(-50%)}}
+  /* ========== MENU SECTION ========== */
+  .rld-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+  .rld-menu-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 30px;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+  .rld-menu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, #ff8a3d, #ffb84d);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .rld-menu-card:hover::before { transform: scaleX(1); }
+  .rld-menu-card:hover {
+    transform: translateY(-10px) rotateX(2deg);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+  }
+  .rld-menu-emoji {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    transition: transform 0.4s ease;
+  }
+  .rld-menu-card:hover .rld-menu-emoji {
+    transform: rotate(-10deg) scale(1.1);
+  }
+  .rld-menu-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .rld-menu-card p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+  }
+  .rld-menu-price {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ff6a1a;
+  }
 
-/* ===== MENU SECTION ===== */
-.menu-sec{padding:90px 0}
-.menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:46px}
-.menu-head h2{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.02em}
-.menu-head h2 em{color:var(--rust);font-style:italic;font-weight:500}
-.menu-head p{max-width:340px;font-size:14px;opacity:.7}
-.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 50px}
-.row{display:flex;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line)}
-.row h3{font-family:'Fraunces',serif;font-weight:600;font-size:18px}
-.row small{display:block;opacity:.6;font-size:12px;font-weight:400}
-.row .price{font-weight:700;color:var(--rust);white-space:nowrap}
-.cat{grid-column:1/-1;font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:700;color:var(--brown);margin-top:18px}
+  /* ========== STORY SECTION ========== */
+  .rld-story {
+    background: #1a0f0a;
+    color: #fff;
+    padding: 100px 5%;
+    position: relative;
+    overflow: hidden;
+  }
+  .rld-story-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .rld-story-visual {
+    aspect-ratio: 4/5;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #ff8a3d, #8b2500);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  }
+  .rld-story-visual::after {
+    content: '👨‍🍳';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10rem;
+  }
+  .rld-story h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .rld-story p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    opacity: 0.85;
+    margin-bottom: 20px;
+  }
 
-/* ===== FOOTER ===== */
-footer{background:var(--ink);color:var(--cream);padding:80px 0 30px}
-.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(239,231,218,.15)}
-.footer-grid h4{font-family:'Fraunces',serif;font-size:20px;margin-bottom:18px;color:var(--cream)}
-.footer-grid ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-.footer-grid a{font-size:14px;opacity:.7;transition:.25s}
-.footer-grid a:hover{opacity:1;color:var(--rust)}
-.footer-brand p{font-size:14px;opacity:.7;max-width:320px;margin:14px 0 22px}
-.socials{display:flex;gap:12px}
-.socials a{width:40px;height:40px;border:1px solid rgba(239,231,218,.2);border-radius:50%;display:grid;place-items:center;transition:.3s;font-size:13px}
-.socials a:hover{background:var(--rust);color:var(--cream);transform:translateY(-3px)}
-.footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;font-size:13px;opacity:.6}
+  /* ========== TESTIMONIALS ========== */
+  .rld-testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+  }
+  .rld-testimonial {
+    background: #fff;
+    padding: 36px;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease;
+  }
+  .rld-testimonial:hover { transform: translateY(-5px); }
+  .rld-stars { color: #ffb84d; font-size: 1.2rem; margin-bottom: 16px; }
+  .rld-testimonial p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .rld-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .rld-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff8a3d, #ff6a1a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+  }
+  .rld-author-name { font-weight: 700; }
+  .rld-author-role { font-size: 0.85rem; color: #888; }
 
-/* ===== RESPONSIVE ===== */
-@media(max-width:900px){
-  .nav-links{display:none}
-  .burger{display:grid}
-  .nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--cream);padding:24px;gap:18px;border-bottom:1px solid var(--line)}
-  .hero{min-height:88vh}
-  .hero-cta{position:static;max-width:100%;margin:0 0 24px}
-  .hero-bottom{padding-bottom:40px}
-  .menu-grid{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:520px){
-  .footer-grid{grid-template-columns:1fr}
-  .nav-actions .pill{display:none}
-  .promo-track span{font-size:20px}
-  .promo-hint{display:none}
-}
+  /* ========== CTA SECTION ========== */
+  .rld-cta-section {
+    background: linear-gradient(135deg, #ff8a3d, #ff6a1a);
+    padding: 80px 5%;
+    text-align: center;
+    color: #fff;
+  }
+  .rld-cta-section h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 20px;
+    font-weight: 800;
+  }
+  .rld-cta-section p {
+    font-size: 1.15rem;
+    margin-bottom: 32px;
+    opacity: 0.95;
+  }
+  .rld-cta-section .rld-btn-primary {
+    background: #fff;
+    color: #ff6a1a;
+  }
+
+  /* ========== FOOTER ========== */
+  .rld-footer {
+    background: #0f0806;
+    color: #fff;
+    padding: 60px 5% 30px;
+    text-align: center;
+  }
+  .rld-footer-grid {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    text-align: left;
+  }
+  .rld-footer h4 {
+    margin-bottom: 16px;
+    color: #ff8a3d;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .rld-footer a, .rld-footer p {
+    display: block;
+    margin-bottom: 10px;
+    opacity: 0.7;
+    font-size: 0.95rem;
+    transition: opacity 0.2s;
+  }
+  .rld-footer a:hover { opacity: 1; color: #ff8a3d; }
+  .rld-footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    opacity: 0.5;
+    font-size: 0.85rem;
+  }
+
+  /* ========== STICKY MOBILE CTA ========== */
+  .rld-sticky-cta {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #ff8a3d, #ff6a1a);
+    color: #fff;
+    border-radius: 50px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(255,106,26,0.5);
+    animation: rld-pulse 2s infinite;
+  }
+  @keyframes rld-pulse {
+    0%, 100% { box-shadow: 0 10px 30px rgba(255,106,26,0.5); }
+    50% { box-shadow: 0 10px 40px rgba(255,106,26,0.8); }
+  }
+
+  /* ========== SCROLL ANIMATIONS ========== */
+  .rld-fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .rld-fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    .rld-hero-inner, .rld-story-inner { grid-template-columns: 1fr; }
+    .rld-hero { padding: 100px 5% 60px; text-align: center; }
+    .rld-hero-text p { margin-left: auto; margin-right: auto; }
+    .rld-hero-cta { justify-content: center; }
+    .rld-hero-visual { order: -1; }
+    .rld-hero-3d { max-width: 300px; }
+    .rld-sticky-cta { display: block; }
+    .rld-section { padding: 60px 5%; }
+  }
 </style>
-</head>
-<body>
 
-<!-- ===== MAIN MENU ===== -->
-<header>
-  <div class="container nav">
-    <a href="#home" class="brand">BLOOM<span>.</span></a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#menu">Menu</a></li>
-      <li><a href="#interior">Interior</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button class="icon-btn" aria-label="Search">⌕</button>
-      <a href="#menu" class="pill">Order</a>
-      <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
-    </div>
-  </div>
-</header>
+<div class="rld-page">
 
-<!-- ===== HERO: Ձեր նկարը + top-right CTA ===== -->
-<section class="hero" id="home">
-  <img class="hero-bg"
-       src="Coffee shop.jpg"
-       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=80'"
-       alt="Inside BLOOM Coffee Shop">
-
-  <!-- CTA card, top-right -->
-  <aside class="hero-cta">
-    <span class="eyebrow">Bloom · Pour &amp; Play</span>
-    <p>A little pause, one cup of coffee, and moments worth savoring.</p>
-    <a href="#menu" class="pill">View the Menu →</a>
-  </aside>
-
-  <!-- bottom headline + swipe hint -->
-  <div class="hero-bottom">
-    <div class="container">
-      <h1 class="serif">Slow mornings,<br><em>strong</em> coffee.</h1>
-      <a class="scroll-cue" href="#promo">Swipe / scroll down <i>↓</i></a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== MARQUEE: 30% OFF, click → menu ===== -->
-<a class="promo" id="promo" href="#menu" aria-label="30% off — go to menu">
-  <div class="promo-track">
-    <span><b class="pct">30% OFF</b> NOW <i class="dot">✦</i> TASTE THE DEAL <i class="dot">✦</i> LIMITED TIME <i class="dot">✦</i> TAP TO ORDER <i class="dot">✦</i></span>
-    <span><b class="pct">30% OFF</b> NOW <i class="dot">✦</i> TASTE THE DEAL <i class="dot">✦</i> LIMITED TIME <i class="dot">✦</i> TAP TO ORDER <i class="dot">✦</i></span>
-    <span><b class="pct">30% OFF</b> NOW <i class="dot">✦</i> TASTE THE DEAL <i class="dot">✦</i> LIMITED TIME <i class="dot">✦</i> TAP TO ORDER <i class="dot">✦</i></span>
-    <span><b class="pct">30% OFF</b> NOW <i class="dot">✦</i> TASTE THE DEAL <i class="dot">✦</i> LIMITED TIME <i class="dot">✦</i> TAP TO ORDER <i class="dot">✦</i></span>
-  </div>
-  <span class="promo-hint">Tap → Menu</span>
-</a>
-
-<!-- ===== MENU SECTION ===== -->
-<section class="menu-sec" id="menu">
-  <div class="container">
-    <div class="menu-head">
-      <h2>The <em>Menu</em></h2>
-      <p>Poured with intention. Use code <b>BLOOM30</b> at checkout for 30% off.</p>
-    </div>
-    <div class="menu-grid">
-      <span class="cat">Espresso Bar</span>
-      <div class="row"><h3>Espresso<small>Single origin, bright &amp; clean</small></h3><span class="price">$3.00</span></div>
-      <div class="row"><h3>Cappuccino<small>Velvety milk, cocoa dust</small></h3><span class="price">$4.50</span></div>
-      <div class="row"><h3>Flat White<small>Double ristretto base</small></h3><span class="price">$4.50</span></div>
-      <div class="row"><h3>Mocha<small>Dark chocolate, steamed milk</small></h3><span class="price">$5.00</span></div>
-      <span class="cat">Cold &amp; Signature</span>
-      <div class="row"><h3>Cold Brew<small>18-hour steep, smooth</small></h3><span class="price">$5.00</span></div>
-      <div class="row"><h3>Matcha Latte<small>Ceremonial grade</small></h3><span class="price">$5.50</span></div>
-      <div class="row"><h3>Affogato<small>Espresso over gelato</small></h3><span class="price">$6.00</span></div>
-      <div class="row"><h3>Iced Coffee<small>Brewed bold, served cold</small></h3><span class="price">$4.00</span></div>
-      <span class="cat">Bakery</span>
-      <div class="row"><h3>Butter Croissant<small>Flaky, baked daily</small></h3><span class="price">$3.00</span></div>
-      <div class="row"><h3>Banana Bread<small>Walnut &amp; cinnamon</small></h3><span class="price">$3.50</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FOOTER MENU ===== -->
-<footer id="contact">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="#home" class="brand">BLOOM<span>.</span></a>
-        <p>Specialty coffee, slow mornings and a corner made for you. Roasted fresh every week.</p>
-        <div class="socials"><a href="#">IG</a><a href="#">FB</a><a href="#">X</a><a href="#">TT</a></div>
+  <!-- HERO -->
+  <section class="rld-hero">
+    <div class="rld-hero-inner">
+      <div class="rld-hero-text rld-fade-up">
+        <h1>Taste the <span>Extraordinary</span><br>Every Single Day</h1>
+        <p>Experience culinary artistry crafted with passion. Fresh ingredients, bold flavors, and unforgettable moments — delivered to your table or your door.</p>
+        <div class="rld-hero-cta">
+          <a href="#menu" class="rld-btn rld-btn-primary">Order Now →</a>
+          <a href="#story" class="rld-btn rld-btn-secondary">Our Story</a>
+        </div>
       </div>
-      <div>
-        <h4>Explore</h4>
-        <ul><li><a href="#home">Home</a></li><li><a href="#menu">Menu</a></li><li><a href="#interior">Interior</a></li><li><a href="#promo">Offers</a></li></ul>
+      <div class="rld-hero-visual rld-fade-up">
+        <div class="rld-hero-3d" id="hero3d"></div>
       </div>
-      <div>
-        <h4>Company</h4>
-        <ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Wholesale</a></li><li><a href="#">Press</a></li></ul>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="rld-section" id="menu">
+    <div class="rld-section-title rld-fade-up">
+      <span class="rld-tag">Our Specialties</span>
+      <h2>Signature Dishes</h2>
+    </div>
+    <div class="rld-menu-grid">
+      <div class="rld-menu-card rld-fade-up">
+        <div class="rld-menu-emoji">🍝</div>
+        <h3>Truffle Pasta</h3>
+        <p>Handmade pasta with black truffle, parmesan cream, and fresh herbs.</p>
+        <div class="rld-menu-price">$28</div>
       </div>
+      <div class="rld-menu-card rld-fade-up">
+        <div class="rld-menu-emoji">🥩</div>
+        <h3>Wagyu Steak</h3>
+        <p>A5 grade wagyu, grilled to perfection with seasonal vegetables.</p>
+        <div class="rld-menu-price">$65</div>
+      </div>
+      <div class="rld-menu-card rld-fade-up">
+        <div class="rld-menu-emoji">🍣</div>
+        <h3>Omakase Sushi</h3>
+        <p>Chef's selection of 12 pieces, featuring the freshest catch of the day.</p>
+        <div class="rld-menu-price">$85</div>
+      </div>
+      <div class="rld-menu-card rld-fade-up">
+        <div class="rld-menu-emoji">🍰</div>
+        <h3>Molten Chocolate</h3>
+        <p>Warm chocolate cake with vanilla bean ice cream and berry coulis.</p>
+        <div class="rld-menu-price">$14</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="rld-story" id="story">
+    <div class="rld-story-inner">
+      <div class="rld-story-visual rld-fade-up"></div>
+      <div class="rld-fade-up">
+        <span class="rld-tag" style="background: rgba(255,138,61,0.2); color: #ffb84d;">Our Story</span>
+        <h2>Crafted with Passion Since 2010</h2>
+        <p>What started as a small family kitchen has grown into a culinary destination loved by thousands. Every dish tells a story of tradition, innovation, and love for food.</p>
+        <p>Our chefs source only the finest local ingredients, transforming them into unforgettable experiences that bring people together.</p>
+        <a href="#cta" class="rld-btn rld-btn-primary" style="margin-top: 20px;">Reserve a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="rld-section">
+    <div class="rld-section-title rld-fade-up">
+      <span class="rld-tag">Reviews</span>
+      <h2>What Our Guests Say</h2>
+    </div>
+    <div class="rld-testimonials-grid">
+      <div class="rld-testimonial rld-fade-up">
+        <div class="rld-stars">★★★★★</div>
+        <p>"Absolutely incredible experience. The truffle pasta is the best I've ever had. Will definitely be coming back!"</p>
+        <div class="rld-author">
+          <div class="rld-avatar">SM</div>
+          <div>
+            <div class="rld-author-name">Sarah Mitchell</div>
+            <div class="rld-author-role">Food Critic</div>
+          </div>
+        </div>
+      </div>
+      <div class="rld-testimonial rld-fade-up">
+        <div class="rld-stars">★★★★★</div>
+        <p>"The ambiance, the service, the food — everything was perfect. A truly memorable evening with my family."</p>
+        <div class="rld-author">
+          <div class="rld-avatar">JD</div>
+          <div>
+            <div class="rld-author-name">James Davis</div>
+            <div class="rld-author-role">Regular Guest</div>
+          </div>
+        </div>
+      </div>
+      <div class="rld-testimonial rld-fade-up">
+        <div class="rld-stars">★★★★★</div>
+        <p>"From the first bite to the last, pure perfection. The chef truly understands the art of fine dining."</p>
+        <div class="rld-author">
+          <div class="rld-avatar">EL</div>
+          <div>
+            <div class="rld-author-name">Emma Lopez</div>
+            <div class="rld-author-role">Verified Diner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="rld-cta-section" id="cta">
+    <div class="rld-fade-up">
+      <h2>Ready for an Unforgettable Meal?</h2>
+      <p>Book your table now or order online for delivery.</p>
+      <a href="#" class="rld-btn rld-btn-primary">Reserve a Table →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="rld-footer">
+    <div class="rld-footer-grid">
       <div>
         <h4>Visit Us</h4>
-        <ul>
-          <li><a href="#">15 Northern Ave, Yerevan</a></li>
-          <li><a href="tel:+37499123456">+374 99 123 456</a></li>
-          <li><a href="mailto:hello@bloom.coffee">hello@bloom.coffee</a></li>
-          <li><a href="#">Mon–Sun · 08:00–23:00</a></li>
-        </ul>
+        <p>123 Culinary Street</p>
+        <p>New York, NY 10001</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Mon - Fri: 11am - 11pm</p>
+        <p>Sat - Sun: 10am - 12am</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+1234567890">+1 (234) 567-890</a>
+        <a href="mailto:hello@restaurant.com">hello@restaurant.com</a>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">TikTok</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 BLOOM Coffee Shop. All rights reserved.</span>
-      <span>Made with ♥ in Armenia</span>
+    <div class="rld-footer-bottom">
+      © 2026 Restaurant Name. All rights reserved.
     </div>
-  </div>
-</footer>
+  </footer>
+
+  <!-- STICKY MOBILE CTA -->
+  <a href="#cta" class="rld-sticky-cta">📞 Book a Table</a>
+
+</div>
 
 <script>
-const burger=document.getElementById('burger'),nav=document.getElementById('navLinks');
-burger.addEventListener('click',()=>nav.classList.toggle('open'));
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+  // Scroll fade-in animations
+  (function() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.rld-fade-up').forEach(el => observer.observe(el));
+  })();
+
+  // 3D tilt effect on hero visual
+  (function() {
+    const hero3d = document.getElementById('hero3d');
+    if (!hero3d) return;
+    const heroSection = hero3d.closest('.rld-hero');
+
+    heroSection.addEventListener('mousemove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      hero3d.style.transform = `rotateY(${x * 20}deg) rotateX(${-y * 20}deg) translateY(-10px)`;
+    });
+
+    heroSection.addEventListener('mouseleave', () => {
+      hero3d.style.transform = '';
+    });
+  })();
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('.rld-page a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
 </script>
-</body>
-</html>
